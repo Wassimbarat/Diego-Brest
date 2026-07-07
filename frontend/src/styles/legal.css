@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Page mentions légales & données personnelles.
+   Colonne éditoriale étroite, hiérarchie par filets, ton sobre.
+   ========================================================================== */
+
+.lgl-page {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  background:
+    radial-gradient(56% 40% at 8% -6%, rgba(56, 189, 248, 0.1), transparent 60%),
+    radial-gradient(46% 38% at 100% 110%, rgba(255, 122, 69, 0.08), transparent 62%),
+    var(--db-bg);
+}
+
+/* --- Barre supérieure ------------------------------------------------------ */
+
+.lgl-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid var(--db-line-soft);
+}
+
+.lgl-marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--db-ink);
+  text-decoration: none;
+  font-family: var(--db-font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.lgl-marque img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.lgl-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: var(--db-ink-soft);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--db-glass);
+  border: 1px solid var(--db-line-soft);
+  backdrop-filter: blur(14px);
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lgl-retour svg {
+  width: 15px;
+  height: 15px;
+}
+
+.lgl-retour:hover {
+  color: var(--db-ink);
+  border-color: var(--db-line);
+  transform: translateX(-2px);
+}
+
+/* --- Corps éditorial --------------------------------------------------------- */
+
+.lgl-corps {
+  flex: 1;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(40px, 8vh, 88px) clamp(20px, 4vw, 32px) clamp(48px, 8vh, 80px);
+}
+
+.lgl-kicker {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--db-teal-ink);
+}
+
+.lgl-titre {
+  margin: 0;
+  font-family: var(--db-font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lgl-titre em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.08em;
+  color: var(--db-amber-ink);
+}
+
+.lgl-maj {
+  margin: 16px 0 0;
+  font-size: 0.84rem;
+  color: var(--db-ink-mute);
+}
+
+.lgl-section {
+  margin-top: clamp(36px, 6vh, 52px);
+  padding-top: clamp(24px, 4vh, 32px);
+  border-top: 1px solid var(--db-line-soft);
+  scroll-margin-top: 24px;
+}
+
+.lgl-section h2 {
+  margin: 0 0 14px;
+  font-family: var(--db-font-display);
+  font-size: 1.16rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.lgl-section p {
+  margin: 0 0 14px;
+  max-width: 65ch;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--db-ink-soft);
+  text-wrap: pretty;
+}
+
+.lgl-section p:last-child {
+  margin-bottom: 0;
+}
+
+.lgl-section ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--db-ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.lgl-section li {
+  margin-bottom: 6px;
+}
+
+.lgl-section a,
+.lgl-pied-note a {
+  color: var(--db-cyan-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lgl-section a:hover,
+.lgl-pied-note a:hover {
+  text-decoration: underline;
+}
+
+/* Champs restant à renseigner par l'association : signalés visuellement. */
+.lgl-todo {
+  padding: 1px 7px;
+  border-radius: 7px;
+  background: rgba(249, 168, 37, 0.16);
+  border: 1px dashed rgba(180, 83, 9, 0.45);
+  color: #92400e;
+  font-size: 0.88em;
+  font-style: italic;
+}
+
+.lgl-pied-note {
+  margin: clamp(36px, 6vh, 52px) 0 0;
+  padding-top: clamp(24px, 4vh, 32px);
+  border-top: 1px solid var(--db-line-soft);
+  font-size: 0.92rem;
+  color: var(--db-ink-mute);
+}
+
+/* --- Pied ---------------------------------------------------------------------- */
+
+.lgl-pied {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 18px clamp(20px, 4vw, 56px) 26px;
+  border-top: 1px solid var(--db-line-soft);
+  color: rgba(11, 26, 48, 0.5);
+  font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lgl-retour {
+    transition: none;
+  }
+}

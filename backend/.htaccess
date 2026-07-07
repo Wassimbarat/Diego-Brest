@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Routes propres sous /public quand le .htaccess de public/ n'est pas applique.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^public/(.*)$ public/index.php?/$1 [L,QSA]
+
+# Rediriger toutes les requêtes vers le dossier /public
+RewriteCond %{REQUEST_URI} !^/diego/public/
+RewriteRule ^(.*)$ public/$1 [L]
